@@ -201,7 +201,7 @@ def copertine():
     salva(img('base', 'commons9').crop((0, 0, 5000, 313)).resize((1600, 100)), 'img/striscia_agenti.webp')
     salva(img('pictures', 'L078uYU').crop((0, 0, 1748, 1748)).resize((700, 700)), 'img/copertina_classico.webp')
     salva(img('pictures', 'R5CjJiK'), 'img/copertina_immagini.webp')
-    salva(img('duet', '1CCBA52F22DFD3661C'), 'img/copertina_duet.webp')
+    salva(img('duet', '1CCBA52F22DFD3661C').rotate(-90, expand=True).resize((700, 999)), 'img/copertina_duet.webp')  # la foto è di traverso
     salva(img('pictures', 'K0HCxt0'), 'img/mappamondo.webp', 80)
 
 
