@@ -1,0 +1,10 @@
+{
+  "titolo": "Nome in Codice",
+  "sottotitolo": "Codenames, Immagini e Duet",
+  "descrizione": "Il gioco di parole delle spie: il capo spia dà una parola e un numero, la squadra indovina i propri agenti tra le carte senza toccare l'assassino. La TV fa da tavolo con le carte che si girano; si entra inquadrando un QR code e si gioca dal telefono (il capo spia vede la carta chiave e scrive l'indizio, gli agenti propongono e votano le carte). Tre giochi: Nome in Codice con 440 parole italiane sulle carte originali, Immagini con 277 carte disegnate e Duet cooperativo per due con morte improvvisa. Squadra fantasma per 2-3 giocatori, clessidra, tutorial guidato e regolamento completo.",
+  "online": true,
+  "sezione": "conversione",
+  "ordine": 201,
+  "generi": ["Carte", "Famiglia", "Party"],
+  "bgg": 178900
+}

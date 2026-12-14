@@ -1,0 +1,102 @@
+@font-face { font-family: 'SpecialElite'; src: url('../font/SpecialElite.ttf'); }
+@font-face { font-family: 'Oswald'; src: url('../font/Oswald-Regular.ttf'); }
+@font-face { font-family: 'Oswald'; src: url('../font/Oswald-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Carta'; src: url('../font/DejaVuSans-Bold.ttf'); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Oswald', sans-serif; color: #f2ead6; min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, #22364c 0, #0b0f14 75%) fixed;
+  padding: env(safe-area-inset-top) 10px env(safe-area-inset-bottom); }
+#app { max-width: 900px; margin: 0 auto; padding-bottom: 24px; }
+.timbro { font-family: 'SpecialElite', monospace; color: #d23a2c; border: 4px solid #d23a2c; display: table; margin: 26px auto 4px;
+  padding: 2px 14px; transform: rotate(-4deg); font-size: 22px; letter-spacing: 3px; }
+.logo { font-family: 'SpecialElite', monospace; text-align: center; font-size: 44px; line-height: 1.05; margin: 10px 0 16px; text-shadow: 0 4px 0 rgba(0,0,0,.6); }
+.piccolo-logo { font-size: 30px; margin: 8px 0; }
+.foglio { background: #f2ead6; color: #1c1a17; border-radius: 16px; border: 3px solid #d9b45a; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.55); }
+.campo { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 24px; padding: 10px 14px; border-radius: 10px; border: 2px solid #8b7a5a; background: #fffaf0; color: #1c1a17; width: 100%; }
+.campo.codice { text-align: center; letter-spacing: 10px; font-size: 32px; }
+.bottone { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; color: #fff; border: 2px solid rgba(0,0,0,.35); border-radius: 12px; padding: 10px 12px;
+  background: #3a4553; cursor: pointer; width: 100%; white-space: nowrap; min-width: 0; }
+.bottone:disabled { opacity: .45; }
+.bottone:active { transform: scale(.98); }
+.bottone.rosso { background: #d23a2c; } .bottone.blu { background: #2c7bbf; } .bottone.verde { background: #3f8f34; } .bottone.grigio { background: #4a525c; }
+.bottone.su { outline: 4px solid #d9b45a; }
+.link { background: none; border: 0; color: #d9b45a; font-family: 'Oswald', sans-serif; font-size: 18px; text-decoration: underline; cursor: pointer; padding: 6px; }
+.errore { color: #ff7b6b; font-weight: 700; min-height: 4px; text-align: center; font-size: 18px; }
+.foglio .errore { color: #b22a1c; }
+.piccolo { font-size: 16px; opacity: .8; text-align: center; }
+.barra { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; margin: 6px 0; border-radius: 10px; background: rgba(0,0,0,.45); font-size: 18px; }
+.barra.sR { background: #7a1f17; } .barra.sB { background: #174a73; } .barra.sA, .barra.sZ { background: #24561e; }
+.barra .cod { font-family: 'SpecialElite', monospace; letter-spacing: 3px; }
+.stato { font-size: 20px; text-align: center; }
+.squadra { border-radius: 12px; padding: 10px; color: #fff; display: flex; flex-direction: column; gap: 8px; }
+.squadra.sR { background: #9a2a20; } .squadra.sB { background: #1f5f94; } .squadra.sA { background: #2f6e27; } .squadra.sZ { background: #3f8a35; }
+.nomesq { font-family: 'SpecialElite', monospace; font-size: 26px; text-align: center; }
+.membri { text-align: center; font-size: 17px; min-height: 22px; }
+.nomina { background: rgba(0,0,0,.25); border-radius: 8px; padding: 1px 8px; margin: 2px; display: inline-block; }
+.vuoto { opacity: .6; }
+.due { display: flex; gap: 8px; }
+.testa { text-align: center; font-size: 19px; padding: 6px 4px; }
+.testa .ind { font-family: 'SpecialElite', monospace; font-size: 26px; color: #fff; background: rgba(0,0,0,.4); padding: 0 8px; border-radius: 6px; }
+.testa .info { font-size: 15px; opacity: .8; }
+.tempo { text-align: center; color: #d9b45a; font-weight: 700; font-size: 20px; }
+.schede { display: flex; gap: 6px; margin: 4px 0 8px; }
+.scheda { flex: 1; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 18px; padding: 8px; border-radius: 10px; border: 2px solid #5a6470; background: #1f2731; color: #f2ead6; }
+.scheda.su { background: #d9b45a; color: #1c1a17; border-color: #d9b45a; }
+.chiave { position: relative; width: min(62vw, 300px); margin: 4px auto 10px; }
+.chiave img.cornice { width: 100%; height: 100%; display: block; }
+.chiave .tess { position: absolute; }
+.chiave .tess.fatto { opacity: .25; }
+/* le carte */
+.griglia { display: grid; gap: 5px; }
+.griglia.c5 { grid-template-columns: repeat(5, 1fr); }
+.carta { position: relative; padding: 0; border: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: #f2ead6; color: #111; }
+.carta.parola { aspect-ratio: 500 / 296; background: url('../a/carte/parola.webp') center/100% 100%; }
+.carta.parola.duet { background-image: url('../a/carte/parola_duet.webp'); }
+.carta.img { aspect-ratio: 1 / 1; padding: 4%; }
+.carta.img img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; }
+.carta .su { position: absolute; left: 15%; right: 14%; top: 63.5%; height: 24.5%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Carta', sans-serif; font-size: 10px; line-height: 1; text-align: center; white-space: nowrap; }
+.carta .giu { position: absolute; left: 7.5%; width: 62%; top: 32%; height: 17%; display: flex; align-items: center; justify-content: center; transform: rotate(180deg);
+  font-family: 'Carta', sans-serif; font-size: clamp(5px, 1.5vw, 11px); color: rgba(92, 84, 66, .85); white-space: nowrap; overflow: hidden; }
+.carta .agente { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: gira .5s ease-out; }
+.carta .striscia { position: absolute; left: 0; right: 0; bottom: 3%; height: 22%; white-space: nowrap; text-align: center; font-family: 'Carta', sans-serif; font-size: clamp(6px, 1.8vw, 13px);
+  color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+@keyframes gira { from { transform: rotateY(90deg); } to { transform: rotateY(0); } }
+.carta .tinta { position: absolute; inset: 0; pointer-events: none; }
+.carta.kR .tinta { background: rgba(210, 58, 44, .55); box-shadow: inset 0 0 0 3px #d23a2c; }
+.carta.kB .tinta { background: rgba(44, 123, 191, .55); box-shadow: inset 0 0 0 3px #2c7bbf; }
+.carta.kN .tinta { background: rgba(217, 199, 154, .35); }
+.carta.kV .tinta { background: rgba(76, 175, 62, .55); box-shadow: inset 0 0 0 3px #4caf3e; }
+.carta.kA .tinta { background: rgba(10, 10, 10, .78); box-shadow: inset 0 0 0 3px #000; }
+.carta.kA .su { color: #fff; z-index: 2; }
+.carta.scelta { outline: 4px solid #d9b45a; outline-offset: -1px; transform: scale(1.04); z-index: 3; box-shadow: 0 0 16px #d9b45a; }
+.carta .voti { position: absolute; left: 0; right: 0; top: 0; background: rgba(0,0,0,.72); color: #ffd76a; font-size: clamp(7px, 2vw, 12px); padding: 1px 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 4; }
+.carta .segno { position: absolute; bottom: 4%; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #d9c79a; color: #3b3322; font-weight: 700;
+  font-size: clamp(7px, 2vw, 12px); display: flex; align-items: center; justify-content: center; border: 2px solid #3b3322; z-index: 3; }
+.carta .segno.sa { left: 3%; } .carta .segno.sb { right: 3%; }
+.esito { text-align: center; font-family: 'SpecialElite', monospace; font-size: 30px; color: #d9b45a; margin: 6px 0; }
+.pannello-indizio, .pannello-tocca { background: #f2ead6; color: #1c1a17; border-radius: 14px; border: 3px solid #d9b45a; padding: 12px; margin-top: 10px;
+  display: flex; flex-direction: column; gap: 10px; }
+.cosa { font-size: 20px; text-align: center; }
+.numeri { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; padding: 6px 0; border-radius: 10px; border: 2px solid #8b7a5a; background: #fffaf0; color: #1c1a17; }
+.num.largo { grid-column: span 2; font-size: 18px; }
+.num.su { background: #1c1a17; color: #f2ead6; }
+.attesa { text-align: center; font-size: 20px; padding: 14px; margin-top: 10px; background: rgba(0,0,0,.4); border-radius: 12px; }
+.diario { font-size: 15px; opacity: .75; margin-top: 10px; line-height: 1.35; }
+.piedi { text-align: center; }
+.lente { position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 10px; }
+.lente .carta { width: min(90vw, 520px); }
+.lente .carta .su { font-size: clamp(14px, 7vw, 40px); }
+.lente .carta .giu { font-size: clamp(10px, 4.5vw, 26px); }
+.lente .carta .striscia { font-size: clamp(14px, 6vw, 34px); }
+.lente.regole .foglio { max-width: 620px; max-height: 90vh; overflow: auto; }
+.lente.regole h2 { font-family: 'SpecialElite', monospace; margin: 0; }
+.lente.regole p { margin: 0; font-size: 17px; }
+@media (orientation: landscape) and (min-width: 640px) {
+  .carta .su { font-size: clamp(9px, 1.45vw, 18px); }
+  .carta .giu { font-size: clamp(6px, 1vw, 12px); }
+}
